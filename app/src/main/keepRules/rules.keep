@@ -1,0 +1,5 @@
+# Project-specific R8 rules (AGP combines every file in src/main/keepRules).
+
+# BouncyCastle (signature validation) references a few JDK-only packages that don't exist on Android.
+# They are never reached by this app, so tell R8 not to fail on them.
+-dontwarn javax.naming.**
